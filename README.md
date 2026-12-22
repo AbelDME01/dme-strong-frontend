@@ -57,3 +57,13 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Ramas y entornos
+
+| Rama | Para qué | Entorno |
+|---|---|---|
+| `feat/*` | Desarrollo; sale de `preproduction` | Local |
+| `preproduction` | Pruebas antes de publicar | Supabase de staging, `ng build --configuration staging` |
+| `production` | Lo que usan los usuarios | Supabase de producción, `ng build --configuration production` |
+
+Flujo: `feat/*` → `preproduction` → probar → `production`. No se hace commit directo en `production`.

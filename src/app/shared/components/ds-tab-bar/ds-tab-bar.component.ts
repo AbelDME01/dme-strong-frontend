@@ -70,6 +70,7 @@ export class DsTabBarComponent {
   tabs: Tab[] = [
     { id: 'home',     icon: 'home',     label: 'Inicio',   route: '/home' },
     { id: 'routines', icon: 'dumbbell', label: 'Rutinas',  route: '/routines' },
+    { id: 'food',     icon: 'food',     label: 'Comida',   route: '/food' },
     { id: 'history',  icon: 'calendar', label: 'Historial',route: '/history' },
     { id: 'profile',  icon: 'user',     label: 'Perfil',   route: '/profile' },
   ];

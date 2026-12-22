@@ -1,0 +1,54 @@
+<div class="add-food">
+  <header class="add-food__header">
+    <button type="button" class="add-food__back" aria-label="Volver" (click)="back()">
+      <ds-icon name="chevronL" [size]="20"/>
+    </button>
+    <h1 class="add-food__title">Añadir a {{ meal.label.toLowerCase() }}</h1>
+  </header>
+
+  @if (error()) {
+    <div class="add-food__error" role="alert">{{ error() }}</div>
+  }
+
+  @if (formOpen()) {
+    <ds-input label="Alimento" [editable]="true" [(value)]="name"/>
+    <ds-input label="Cantidad (g)" [editable]="true" inputmode="decimal" [(value)]="grams"/>
+    <h2 class="add-food__subtitle">Valores por 100 g</h2>
+    <div class="add-food__grid">
+      <ds-input label="Kcal" [editable]="true" inputmode="decimal" [(value)]="kcal"/>
+      <ds-input label="Proteína (g)" [editable]="true" inputmode="decimal" [(value)]="protein"/>
+      <ds-input label="Carbos (g)" [editable]="true" inputmode="decimal" [(value)]="carbs"/>
+      <ds-input label="Grasa (g)" [editable]="true" inputmode="decimal" [(value)]="fat"/>
+    </div>
+    <div class="add-food__total" aria-live="polite">
+      @if (totalKcal() !== null) { {{ totalKcal() | number:'1.0-0':'es' }} kcal en total }
+    </div>
+    <ds-button size="lg" [full]="true" [disabled]="saving()" (clicked)="save()">
+      {{ saving() ? 'Guardando…' : 'Guardar' }}
+    </ds-button>
+  } @else {
+    <form class="add-food__search" (submit)="search($event)">
+      <ds-input icon="search" placeholder="Yogur, arroz, atún…" [editable]="true" [(value)]="query"/>
+      <button type="submit" class="add-food__submit" [disabled]="searching() || query().trim().length < 2">
+        {{ searching() ? 'Buscando…' : 'Buscar' }}
+      </button>
+    </form>
+    <ds-button variant="secondary" icon="edit" [full]="true" (clicked)="open()">Añadir a mano</ds-button>
+
+    @if (results(); as foods) {
+      @for (food of foods; track $index) {
+        <button type="button" class="add-food__result" (click)="open(food)">
+          <span class="add-food__result-name">{{ food.name }}</span>
+          <span class="add-food__result-meta">
+            {{ food.kcal100g | number:'1.0-0':'es' }} kcal · {{ food.protein100g | number:'1.0-1':'es' }} g prot. por 100 g
+          </span>
+        </button>
+      } @empty {
+        <p class="add-food__hint">Sin resultados. Prueba con otra palabra o añádelo a mano.</p>
+      }
+      @if (foods.length) {
+        <p class="add-food__hint">Datos de Open Food Facts, aportados por usuarios. Revísalos antes de guardar.</p>
+      }
+    }
+  }
+</div>

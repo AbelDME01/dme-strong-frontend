@@ -18,6 +18,7 @@ import { DsIconComponent } from '../ds-icon/ds-icon.component';
           class="ds-input-text ds-input-text--editable"
           [type]="type"
           [attr.inputmode]="inputmode || null"
+          [attr.aria-label]="label || placeholder || null"
           [value]="value || ''"
           [placeholder]="placeholder || ''"
           [disabled]="disabled"

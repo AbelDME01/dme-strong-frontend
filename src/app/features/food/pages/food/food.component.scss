@@ -1,0 +1,107 @@
+@use 'theme/breakpoints' as bp;
+
+.food {
+  padding: var(--page-pt) 20px var(--page-pb);
+  background: var(--dme-bg);
+  color: var(--dme-text);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  @include bp.page-desktop(640px);
+
+  &__header { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  &__heading { text-align: center; }
+  &__title { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.6px; }
+  &__date { margin-top: 2px; font-size: 13px; color: var(--dme-text-dim); }
+
+  &__nav {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--dme-surface2);
+    border: 1px solid var(--dme-border);
+    color: var(--dme-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  &__error {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(255, 107, 91, 0.12);
+    color: var(--dme-coral);
+    font-size: 14px;
+  }
+
+  &__summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+  &__kcal { font-family: var(--dme-mono); font-size: 32px; font-weight: 700; letter-spacing: -1px; }
+  &__unit { margin-left: 8px; font-size: 14px; color: var(--dme-text-dim); }
+  &__remaining { margin-top: 8px; font-size: 14px; color: var(--dme-text-dim); }
+
+  &__link {
+    min-height: 44px;
+    padding: 0 0 0 12px;
+    background: none;
+    border: 0;
+    color: var(--dme-mint);
+    font: 600 14px var(--dme-font);
+    cursor: pointer;
+  }
+
+  &__bar {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--dme-surface3);
+    overflow: hidden;
+    &--thin { height: 5px; }
+  }
+  &__bar-fill { height: 100%; border-radius: inherit; background: var(--dme-text); }
+
+  &__macros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  &__macro-label { font-size: 12px; color: var(--dme-text-dim); }
+  &__macro-value {
+    margin: 3px 0 6px;
+    font: 600 14px var(--dme-mono);
+    span { font-weight: 400; color: var(--dme-text-dim); }
+  }
+
+  &__goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  &__set-goals { margin-top: 16px; }
+
+  &__meal-head { display: flex; align-items: baseline; justify-content: space-between; }
+  &__meal-title { margin: 0; font-size: 16px; font-weight: 700; }
+  &__meal-kcal { font: 600 15px var(--dme-mono); }
+
+  &__entry {
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--dme-border);
+    color: var(--dme-text);
+    font: 500 15px var(--dme-font);
+    text-align: left;
+    cursor: pointer;
+  }
+  &__entry-name { min-width: 0; overflow-wrap: anywhere; }
+  &__entry-meta { flex-shrink: 0; font-size: 13px; color: var(--dme-text-dim); }
+
+  &__edit {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 12px 0;
+    ds-input { flex: 1; min-width: 0; }
+  }
+
+  &__meal-actions { display: flex; gap: 10px; margin-top: 12px; ds-button { flex: 1; } }
+}

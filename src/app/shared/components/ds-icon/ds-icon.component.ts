@@ -19,6 +19,10 @@ import { CommonModule } from '@angular/common';
           stroke-linecap="round" stroke-linejoin="round"
           d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/>
 
+        <path *ngSwitchCase="'food'" fill="none" [attr.stroke]="color" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round"
+          d="M7 3v7a2 2 0 004 0V3M9 12v9M17 3c-2 1-3 4-3 7v3h3V3zM17 13v8"/>
+
         <ng-container *ngSwitchCase="'calendar'">
           <rect fill="none" [attr.stroke]="color" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" x="3" y="5" width="18" height="16" rx="2"/>
           <path fill="none" [attr.stroke]="color" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M8 3v4M16 3v4"/>
