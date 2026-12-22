@@ -1,0 +1,105 @@
+<div class="food">
+  <header class="food__header">
+    <button type="button" class="food__nav" aria-label="Día anterior" (click)="move(-1)">
+      <ds-icon name="chevronL" [size]="20"/>
+    </button>
+    <div class="food__heading">
+      <h1 class="food__title">Comida</h1>
+      <div class="food__date">{{ isToday() ? 'Hoy, ' : '' }}{{ dateLabel() }}</div>
+    </div>
+    <button type="button" class="food__nav" aria-label="Día siguiente" (click)="move(1)">
+      <ds-icon name="chevron" [size]="20"/>
+    </button>
+  </header>
+
+  @if (error()) {
+    <div class="food__error" role="alert">{{ error() }}</div>
+  }
+
+  @if (day(); as d) {
+    <ds-card>
+      <div class="food__summary">
+        <div>
+          <span class="food__kcal">{{ d.totals.kcal | number:'1.0-0':'es' }}</span>
+          <span class="food__unit">{{ d.goals ? 'de ' + (d.goals.kcal | number:'1.0-0':'es') + ' kcal' : 'kcal' }}</span>
+        </div>
+        @if (d.goals && !editingGoals()) {
+          <button type="button" class="food__link" (click)="openGoals()">Objetivo</button>
+        }
+      </div>
+
+      @if (d.goals) {
+        <div class="food__bar"><div class="food__bar-fill" [style.width.%]="kcalPercent()"></div></div>
+        @let r = remaining();
+        @if (r !== null) {
+          <div class="food__remaining">
+            {{ r >= 0 ? 'Te quedan ' + (r | number:'1.0-0':'es') : 'Te pasas en ' + (-r | number:'1.0-0':'es') }} kcal
+          </div>
+        }
+      }
+
+      <div class="food__macros">
+        @for (m of macros(); track m.label) {
+          <div>
+            <div class="food__macro-label">{{ m.label }}</div>
+            <div class="food__macro-value">{{ m.value }}<span>{{ m.goal !== undefined ? '/' + m.goal : '' }} g</span></div>
+            <div class="food__bar food__bar--thin">
+              <div class="food__bar-fill" [style.width.%]="m.percent" [style.background]="m.color"></div>
+            </div>
+          </div>
+        }
+      </div>
+
+      @if (editingGoals()) {
+        <div class="food__goals">
+          <ds-input label="Kcal al día" [editable]="true" inputmode="numeric" [(value)]="goalKcal"/>
+          <ds-input label="Proteína (g)" [editable]="true" inputmode="numeric" [(value)]="goalProtein"/>
+          <ds-input label="Carbos (g)" [editable]="true" inputmode="numeric" [(value)]="goalCarbs"/>
+          <ds-input label="Grasa (g)" [editable]="true" inputmode="numeric" [(value)]="goalFat"/>
+          <ds-button variant="ghost" [full]="true" (clicked)="editingGoals.set(false)">Cancelar</ds-button>
+          <ds-button [full]="true" [disabled]="busy()" (clicked)="saveGoals()">Guardar</ds-button>
+        </div>
+      } @else if (!d.goals) {
+        <ds-button class="food__set-goals" variant="soft" [full]="true" (clicked)="openGoals()">Poner mi objetivo</ds-button>
+      }
+    </ds-card>
+
+    @for (meal of meals(); track meal.type) {
+      <ds-card>
+        <div class="food__meal-head">
+          <h2 class="food__meal-title">{{ meal.label }}</h2>
+          @if (meal.entries.length) {
+            <span class="food__meal-kcal">{{ meal.kcal | number:'1.0-0':'es' }} kcal</span>
+          }
+        </div>
+
+        @for (e of meal.entries; track e.id) {
+          <button type="button" class="food__entry" [attr.aria-expanded]="editing() === e.id" (click)="edit(e)">
+            <span class="food__entry-name">{{ e.name }}</span>
+            <span class="food__entry-meta">{{ e.grams | number:'1.0-1':'es' }} g · {{ e.grams * e.kcal_100g / 100 | number:'1.0-0':'es' }} kcal</span>
+          </button>
+          @if (editing() === e.id) {
+            <div class="food__edit">
+              <ds-input label="Gramos" [editable]="true" inputmode="decimal" [(value)]="grams"/>
+              <ds-button size="lg" [disabled]="busy()" (clicked)="saveGrams(e)">Guardar</ds-button>
+              <ds-button size="lg" variant="danger" [disabled]="busy()" (clicked)="remove(e)">Borrar</ds-button>
+            </div>
+          }
+        }
+
+        <div class="food__meal-actions">
+          <ds-button variant="soft" icon="plus" [full]="true" (clicked)="add(meal.type)">Añadir</ds-button>
+          @if (!meal.entries.length) {
+            <ds-button variant="secondary" [full]="true" [disabled]="busy()" (clicked)="repeat(meal.type)">Repetir la última</ds-button>
+          }
+        </div>
+      </ds-card>
+    }
+  } @else if (error()) {
+    <ds-button variant="secondary" [full]="true" (clicked)="load()">Reintentar</ds-button>
+  } @else {
+    <ds-skeleton width="100%" height="170px" radius="18px"/>
+    <ds-skeleton width="100%" height="110px" radius="18px"/>
+    <ds-skeleton width="100%" height="110px" radius="18px"/>
+  }
+</div>

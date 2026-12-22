@@ -31,6 +31,13 @@ export const routes: Routes = [
         ],
       },
       {
+        path: 'food',
+        children: [
+          { path: '',    loadComponent: () => import('./features/food/pages/food/food.component').then(m => m.FoodComponent) },
+          { path: 'add', data: { hideTabBar: true }, loadComponent: () => import('./features/food/pages/add-food/add-food.component').then(m => m.AddFoodComponent) },
+        ],
+      },
+      {
         path: 'history',
         children: [
           { path: '',             loadComponent: () => import('./features/history/pages/history/history.component').then(m => m.HistoryComponent) },

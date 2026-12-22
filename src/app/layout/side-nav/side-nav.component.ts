@@ -24,6 +24,7 @@ export class SideNavComponent {
   navItems: NavItem[] = [
     { icon: 'home',     label: 'Inicio',    route: '/home' },
     { icon: 'dumbbell', label: 'Rutinas',   route: '/routines' },
+    { icon: 'food',     label: 'Comida',    route: '/food' },
     { icon: 'calendar', label: 'Historial', route: '/history' },
     { icon: 'user',     label: 'Perfil',    route: '/profile' },
   ];
